@@ -1,11 +1,9 @@
-﻿
-
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     public partial class SpelerViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Speler> Speler;
+        public ObservableCollection<Speler> speler;
 
         private SpelerRepository _spelerRepository;
 
@@ -14,6 +12,7 @@ namespace ITC2Wedstrijd.ViewModels
 
         [ObservableProperty]
         public Speler selectedSpeler;
+
         public SpelerViewModel(SpelerRepository spelerRepository)
         {
             _spelerRepository = spelerRepository;
@@ -38,7 +37,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         private void RefreshCategorie()
         {
             Speler = new ObservableCollection<Speler>(_spelerRepository.SpelerOphalen());
@@ -60,7 +58,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
@@ -76,7 +73,6 @@ namespace ITC2Wedstrijd.ViewModels
                 Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de speler", "OK");
             }
         }
-
 
         [RelayCommand]
         public void Verwijderen()

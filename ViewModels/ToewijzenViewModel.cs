@@ -1,6 +1,4 @@
-﻿
-
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     [QueryProperty(nameof(Ploeg), "Ploeg")]
     public partial class ToewijzenViewModel : BaseViewModel
@@ -11,9 +9,8 @@ namespace ITC2Wedstrijd.ViewModels
         [ObservableProperty]
         public ObservableCollection<Speler> beschikbareSpeler;
 
-
         [ObservableProperty]
-        public ObservableCollection<Speler> SpelerInPloeg;
+        public ObservableCollection<Speler> spelerInPloeg;
 
         private SpelerPloegRepository _spelerPloegRepository;
 
@@ -41,6 +38,7 @@ namespace ITC2Wedstrijd.ViewModels
         {
             BeschikbareSpeler = new ObservableCollection<Speler>(_spelerPloegRepository.BeschikbareSpelerOphalen(Ploeg));
         }
+
         public void SpelerInPloegOphalen()
         {
             SpelerInPloeg = new ObservableCollection<Speler>(_spelerPloegRepository.SpelerInPloegOphalen(Ploeg));

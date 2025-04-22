@@ -1,15 +1,15 @@
-﻿
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     public partial class SportViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Sport> Sport;
+        public ObservableCollection<Sport> sport;
 
         private ISportRepository _sportRepository;
 
         [ObservableProperty]
         public Sport selectedSport;
+
         public SportViewModel(SportRepository sportRepository)
         {
             _sportRepository = sportRepository;
@@ -33,7 +33,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         private void RefreshSport()
         {
             Sport = new ObservableCollection<Sport>(_sportRepository.SportOphalen());
@@ -55,7 +54,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
@@ -71,7 +69,6 @@ namespace ITC2Wedstrijd.ViewModels
                 Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de sport", "OK");
             }
         }
-
 
         [RelayCommand]
         public void Verwijderen()

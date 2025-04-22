@@ -1,15 +1,15 @@
-﻿
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     public partial class ClubViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Club> Club;
+        public ObservableCollection<Club> club;
 
         private IClubRepository _clubRepository;
 
         [ObservableProperty]
         public Club selectedClub;
+
         public ClubViewModel(ClubRepository clubRepository)
         {
             _clubRepository = clubRepository;
@@ -33,7 +33,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         private void RefreshClub()
         {
             Club = new ObservableCollection<Club>(_clubRepository.ClubOphalen());
@@ -55,7 +54,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
@@ -71,7 +69,6 @@ namespace ITC2Wedstrijd.ViewModels
                 Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de club", "OK");
             }
         }
-
 
         [RelayCommand]
         public void Verwijderen()

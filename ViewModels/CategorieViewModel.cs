@@ -1,7 +1,4 @@
-﻿
-
-
-using System.Globalization;
+﻿using System.Globalization;
 using System.Numerics;
 
 namespace ITC2Wedstrijd.ViewModels
@@ -9,7 +6,7 @@ namespace ITC2Wedstrijd.ViewModels
     public partial class CategorieViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Categorie> Categorie;
+        public ObservableCollection<Categorie> categorie;
 
         private ICategorieRepository _categorieRepository;
 
@@ -18,6 +15,7 @@ namespace ITC2Wedstrijd.ViewModels
 
         [ObservableProperty]
         public Categorie selectedCategorie;
+
         public CategorieViewModel(CategorieRepository categorieRepository)
         {
             _categorieRepository = categorieRepository;
@@ -42,10 +40,9 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         private void RefreshCategorie()
         {
-            Categorie = new ObservableCollection<Categorie>(_categorieRepository.CategorieOphalen());
+            categorie = new ObservableCollection<Categorie>(_categorieRepository.CategorieOphalen());
         }
 
         [RelayCommand]
@@ -64,7 +61,6 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
@@ -80,7 +76,6 @@ namespace ITC2Wedstrijd.ViewModels
                 Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de categorie", "OK");
             }
         }
-
 
         [RelayCommand]
         public void Verwijderen()
