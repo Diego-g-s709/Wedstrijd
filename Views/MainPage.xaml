@@ -15,16 +15,14 @@
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
-            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*,*" >
-                <Button Text="Wedstrijd" Grid.Row="0" Grid.Column="0" Margin="50"/>
-                <Button Text="Speler" Grid.Row="0" Grid.Column="1"  Command="{Binding GoToSpelerCommand}" Margin="50"/>
-                <Button Text="Ploeg" Grid.Row="0" Grid.Column="2"  Command="{Binding GoToPloegCommand}" Margin="50"/>
-                <Button Text="Club" Grid.Row="1" Grid.Column="0"  Command="{Binding GoToClubCommand}" Margin="50"/>
-                <Button Text="Categorie" Grid.Row="1" Grid.Column="1"  Command="{Binding GoToCategorieCommand}" Margin="50"/>
-                <Button Text="Sport" Grid.Row="1" Grid.Column="2"  Command="{Binding GoToSportCommand}" Margin="50"/>
-            </Grid>               
-
+            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*,*">
+                <Button Text="Wedstrijd" Grid.Row="0" Grid.Column="0" Margin="50" Command="{Binding GoToWedstrijdCommand}" />
+                <Button Text="Speler" Grid.Row="0" Grid.Column="1"  Command="{Binding GoToSpelerCommand}" Margin="50" />
+                <Button Text="Ploeg" Grid.Row="0" Grid.Column="2"  Command="{Binding GoToPloegCommand}" Margin="50" />
+                <Button Text="Club" Grid.Row="1" Grid.Column="0"  Command="{Binding GoToClubCommand}" Margin="50" />
+                <Button Text="Categorie" Grid.Row="1" Grid.Column="1"  Command="{Binding GoToCategorieCommand}" Margin="50" />
+                <Button Text="Sport" Grid.Row="1" Grid.Column="2"  Command="{Binding GoToSportCommand}" Margin="50" />
+            </Grid>
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

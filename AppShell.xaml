@@ -8,8 +8,8 @@
     FlyoutWidth="200"
     Title="ITC2Wedstrijd">
 
-    <ShellContent Title="Home" 
-                    ContentTemplate="{DataTemplate views:MainPage}"/>
+    <ShellContent Title="Home"
+                    ContentTemplate="{DataTemplate views:MainPage}" />
     <ShellContent Title="Categorie"
                     ContentTemplate="{DataTemplate views:CategoriePage}" />
     <ShellContent Title="Club"
@@ -20,5 +20,6 @@
                     ContentTemplate="{DataTemplate views:SpelerPage}" />
     <ShellContent Title="Ploeg"
                     ContentTemplate="{DataTemplate views:PloegPage}" />
-
+    <ShellContent Title="Wedstrijd"
+                  ContentTemplate="{DataTemplate views:WedstrijdPage}" />
 </Shell>
