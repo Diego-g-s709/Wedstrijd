@@ -16,7 +16,7 @@ namespace ITC2Wedstrijd
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             builder.Services.AddSingleton<CategorieRepository>();
@@ -33,6 +33,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<PloegPage>();
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<WedstrijdPage>();
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -41,6 +42,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<PloegViewModel>();
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
+            builder.Services.AddTransient<WedstrijdViewModel>();
 
             return builder.Build();
         }

@@ -13,6 +13,7 @@
             Routing.RegisterRoute(nameof(SportPage), typeof(SportPage));
             Routing.RegisterRoute(nameof(ClubPage), typeof(ClubPage));
             Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
+            Routing.RegisterRoute(nameof(WedstrijdPage), typeof(WedstrijdPage));
         }
     }
 }
