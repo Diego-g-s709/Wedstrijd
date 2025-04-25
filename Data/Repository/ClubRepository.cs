@@ -2,14 +2,37 @@
 {
     public class ClubRepository : BaseRepository, IClubRepository
     {
-        public IEnumerable<Club> ClubMetPloegenOphalen()
+        public IEnumerable<ClubMetPloeg> ClubMetPloegOphalen()
         {
-            string sql = @"SELECT club.naam, ploeg.naam
-                            FROM club JOIN Ploeg ON Ploeg.clubid = Club.id";
+            string sql = @"SELECT c.Id, c.Naam, p.Id, p.Naam, p.ClubId
+                   FROM Club c
+                   JOIN Ploeg p ON p.ClubId = c.Id";
+
             using (IDbConnection db = new SqlConnection(ConnectionString))
             {
-                var clubMetPloeg = db.Query<Club>(sql).ToList();
-                return clubMetPloeg;
+                var clubDict = new Dictionary<int, ClubMetPloeg>();
+
+                var result = db.Query<Club, Ploeg, ClubMetPloeg>(
+                    sql,
+                    (club, ploeg) =>
+                    {
+                        if (!clubDict.TryGetValue(club.Id, out var clubMetPloegen))
+                        {
+                            clubMetPloegen = new ClubMetPloeg
+                            {
+                                ClubNaam = club.Naam,
+                                Ploegen = new List<Ploeg>()
+                            };
+                            clubDict.Add(club.Id, clubMetPloegen);
+                        }
+
+                        clubMetPloegen.Ploegen.Add(ploeg);
+                        return clubMetPloegen;
+                    },
+                    splitOn: "Id" // geeft aan waar Dapper moet splitsen tussen Club en Ploeg object
+                );
+
+                return clubDict.Values;
             }
         }
 
