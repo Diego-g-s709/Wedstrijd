@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
              x:Class="ITC2Wedstrijd.Views.WedstrijdPage"
-             Title="WedstrijdPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             x:DataType="viewmodels:WedstrijdViewModel"
+             Title="{Binding Title}">
+
+    <CollectionView ItemsSource="{Binding Wedstrijd}"
+                    EmptyView="Geen wedstrijden om te tonen">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Wedstrijd">
+                <VerticalStackLayout Padding="5">
+                    <Label FontSize="14" Text="{Binding VolledigeWedstrijd}" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

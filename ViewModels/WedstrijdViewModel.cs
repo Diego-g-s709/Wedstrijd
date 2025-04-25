@@ -1,12 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
-    internal class WedstrijdViewModel
+    public partial class WedstrijdViewModel : BaseViewModel
     {
+        [ObservableProperty]
+        public ObservableCollection<Wedstrijd> wedstrijd;
+
+        private readonly WedstrijdRepository _wedstrijdRepository;
+
+        public WedstrijdViewModel(WedstrijdRepository wedstrijdRepository)
+        {
+            _wedstrijdRepository = wedstrijdRepository;
+            RefreshWedstrijd();
+            Title = "Wedstrijden";
+        }
+
+        private void RefreshWedstrijd()
+        {
+            Wedstrijd = new ObservableCollection<Wedstrijd>(_wedstrijdRepository.WedstrijdenOphalen());
+        }
     }
 }
