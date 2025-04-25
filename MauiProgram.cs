@@ -34,6 +34,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<WedstrijdPage>();
+            builder.Services.AddTransient<PloegPerClubPage>();
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -43,6 +44,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
             builder.Services.AddTransient<WedstrijdViewModel>();
+            builder.Services.AddTransient<PloegPerClubViewModel>();
 
             return builder.Build();
         }

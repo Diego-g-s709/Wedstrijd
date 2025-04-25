@@ -1,9 +1,18 @@
-﻿
-
-namespace ITC2Wedstrijd.Data
+﻿namespace ITC2Wedstrijd.Data
 {
     public class ClubRepository : BaseRepository, IClubRepository
     {
+        public IEnumerable<Club> ClubMetPloegenOphalen()
+        {
+            string sql = @"SELECT club.naam, ploeg.naam
+                            FROM club JOIN Ploeg ON Ploeg.clubid = Club.id";
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var clubMetPloeg = db.Query<Club>(sql).ToList();
+                return clubMetPloeg;
+            }
+        }
+
         public IEnumerable<Club> ClubOphalen()
         {
             string sql = @"SELECT * FROM Club Order By naam";
@@ -16,34 +25,33 @@ namespace ITC2Wedstrijd.Data
 
         public bool ToevoegenClub(Club club)
         {
-               string sql = @"INSERT INTO Club (naam) VALUES ('" + club.Naam + "')";
+            string sql = @"INSERT INTO Club (naam) VALUES ('" + club.Naam + "')";
 
-               using IDbConnection db = new SqlConnection(ConnectionString);
-               var affectedRows = db.Execute(sql);
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var affectedRows = db.Execute(sql);
 
-               return affectedRows == 1;
-            }
+            return affectedRows == 1;
+        }
 
         public bool VerwijderenClub(int id)
         {
-                string sql = @"DELETE FROM Club WHERE id = @id";
+            string sql = @"DELETE FROM Club WHERE id = @id";
 
-                 using IDbConnection db = new SqlConnection(ConnectionString);
-                 var affectedRows = db.Execute(sql, new { id });
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var affectedRows = db.Execute(sql, new { id });
 
-                 return affectedRows == 1;
+            return affectedRows == 1;
         }
 
         public bool WijzigenClub(Club club)
         {
-               string sql = @"UPDATE Club
+            string sql = @"UPDATE Club
                               SET naam = '" + club.Naam + "' WHERE id = " + @club.Id;
 
-               using IDbConnection db = new SqlConnection(ConnectionString);
-               var affectedRows = db.Execute(sql);
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var affectedRows = db.Execute(sql);
 
-               return affectedRows == 1;
-
+            return affectedRows == 1;
         }
     }
 }
