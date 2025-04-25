@@ -7,55 +7,14 @@
              x:DataType="viewmodels:WedstrijdViewModel"
              Title="{Binding Title}">
 
-    <Grid RowDefinitions="*" ColumnDefinitions="*, *">
-        <!-- Lijst van wedstrijden (linker kant) -->
-        <CollectionView Grid.Row="0" Grid.Column="0"
-                        SelectionMode="Single"
-                        ItemsSource="{Binding Wedstrijden}"
-                        EmptyView="Geen wedstrijden om te tonen"
-                        SelectedItem="{Binding SelectedWedstrijd}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Wedstrijd">
-                    <VerticalStackLayout Padding="5">
-                        <Label FontSize="14" Text="{Binding DisplayText}" />
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-
-        <!-- Formulier om wedstrijden toe te voegen/wijzigen (rechter kant) -->
-        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
-            <Label Text="{Binding ActieLabel}" FontSize="Header" />
-
-            <Label Text="Selecteer de datum van de wedstrijd" />
-            <DatePicker Date="{Binding SelectedWedstrijd.Datum}" Format="dd-MM-yyyy" />
-
-            <Label Text="Selecteer ploeg 1" />
-            <Picker ItemsSource="{Binding Ploegen}"
-                    ItemDisplayBinding="{Binding Naam}"
-                    SelectedItem="{Binding SelectedWedstrijd.Ploeg1}" />
-
-            <Label Text="Selecteer ploeg 2" />
-            <Picker ItemsSource="{Binding Ploegen}"
-                    ItemDisplayBinding="{Binding Naam}"
-                    SelectedItem="{Binding SelectedWedstrijd.Ploeg2}" />
-
-            <Label Text="Geef de uitslag van ploeg 1" />
-            <Entry Placeholder="Uitslag ploeg 1"
-                   Text="{Binding SelectedWedstrijd.UitslagPloeg1}"
-                   Keyboard="Numeric" />
-
-            <Label Text="Geef de uitslag van ploeg 2" />
-            <Entry Placeholder="Uitslag ploeg 2"
-                   Text="{Binding SelectedWedstrijd.UitslagPloeg2}"
-                   Keyboard="Numeric" />
-
-            <HorizontalStackLayout Spacing="10">
-                <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}" />
-                <Button Text="Wijzigen" Command="{Binding WijzigenCommand}" />
-                <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}" />
-                <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}" />
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
-    </Grid>
+    <CollectionView ItemsSource="{Binding Wedstrijd}"
+                    EmptyView="Geen wedstrijden om te tonen">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Wedstrijd">
+                <VerticalStackLayout Padding="5">
+                    <Label FontSize="14" Text="{Binding VolledigeWedstrijd}" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

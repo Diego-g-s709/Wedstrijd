@@ -14,6 +14,6 @@
         public int UitslagPloeg1 { get; set; }
         public int UitslagPloeg2 { get; set; }
 
-        public string DisplayText => $"{Datum:dd/MM/yyyy}: {Ploeg1?.Naam ?? "Onbekend"} ({UitslagPloeg1}) - {Ploeg2?.Naam ?? "Onbekend"} ({UitslagPloeg2})";
+        public string VolledigeWedstrijd => $"{Datum:dd/MM/yyyy}: {Ploeg1?.Naam ?? "Onbekend"} - {Ploeg2?.Naam ?? "Onbekend"} ({UitslagPloeg1}-{UitslagPloeg2})";
     }
 }
