@@ -20,37 +20,43 @@
         [RelayCommand]
         public static async Task GoToClubAsync()
         {
-            await Shell.Current.GoToAsync(nameof(ClubPage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(2);
         }
 
         [RelayCommand]
         public static async Task GoToCategorieAsync()
         {
-            await Shell.Current.GoToAsync(nameof(CategoriePage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(1);
         }
 
         [RelayCommand]
         public static async Task GoToSportAsync()
         {
-            await Shell.Current.GoToAsync(nameof(SportPage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(3);
         }
 
         [RelayCommand]
         public static async Task GoToSpelerAsync()
         {
-            await Shell.Current.GoToAsync(nameof(SpelerPage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(4);
         }
 
         [RelayCommand]
         public static async Task GoToPloegAsync()
         {
-            await Shell.Current.GoToAsync(nameof(PloegPage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(5);
         }
 
         [RelayCommand]
         public static async Task GoToWedstrijdAsync()
         {
-            await Shell.Current.GoToAsync(nameof(WedstrijdPage));
+            await Task.CompletedTask; // Placeholder for any async work
+            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(6);
         }
     }
 }
