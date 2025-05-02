@@ -4,8 +4,6 @@
     {
         public IEnumerable<Club> ClubOphalen();
 
-        public IEnumerable<ClubMetPloeg> ClubMetPloegOphalen();
-
         bool ToevoegenClub(Club club);
 
         bool WijzigenClub(Club club);

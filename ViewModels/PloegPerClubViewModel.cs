@@ -1,19 +1,42 @@
-﻿using System.Collections.Generic;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using ITC2Wedstrijd.Models;
-using ITC2Wedstrijd.Data;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace ITC2Wedstrijd.ViewModels
 {
-    public class PloegPerClubViewModel
+    public partial class PloegPerClubViewModel : BaseViewModel
     {
-        public List<ClubMetPloeg> Clubs { get; set; }
+        private readonly IPloegRepository _ploegRepository;
 
-        private readonly IClubRepository _clubRepository;
+        [ObservableProperty]
+        private ObservableCollection<ClubGroep> clubGroepen;
 
-        public PloegPerClubViewModel(IClubRepository clubRepository)
+        public PloegPerClubViewModel(IPloegRepository ploegRepository)
         {
-            _clubRepository = clubRepository;
-            Clubs = _clubRepository.ClubMetPloegOphalen().ToList();
+            _ploegRepository = ploegRepository;
+            Title = "Overzicht Ploegen per club";
+            LaadPloegenPerClub();
+        }
+
+        private void LaadPloegenPerClub()
+        {
+            var ploegen = _ploegRepository.PloegOphalen();
+
+            // Groepeer ploegen per clubnaam
+            var gegroepeerdePloegen = ploegen
+                .GroupBy(p => p.Club.Naam)
+                .Select(groep => new ClubGroep(groep.Key, groep))
+                .OrderBy(cg => cg.ClubNaam);
+
+            ClubGroepen = new ObservableCollection<ClubGroep>(gegroepeerdePloegen);
+        }
+
+        [RelayCommand]
+        public void Vernieuwen()
+        {
+            LaadPloegenPerClub();
         }
     }
 }
