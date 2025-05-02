@@ -7,14 +7,50 @@
              x:DataType="viewmodels:WedstrijdViewModel"
              Title="{Binding Title}">
 
-    <CollectionView ItemsSource="{Binding Wedstrijd}"
-                    EmptyView="Geen wedstrijden om te tonen">
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="models:Wedstrijd">
-                <VerticalStackLayout Padding="5">
-                    <Label FontSize="14" Text="{Binding VolledigeWedstrijd}" />
-                </VerticalStackLayout>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+    <ScrollView>
+        <HorizontalStackLayout Padding="10" Spacing="10">
+            <CollectionView ItemsSource="{Binding Wedstrijd}"
+                            EmptyView="Geen wedstrijden om te tonen"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedWedstrijd, Mode=TwoWay}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Wedstrijd">
+                        <VerticalStackLayout Padding="5">
+                            <Label FontSize="14" Text="{Binding VolledigeWedstrijd}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding ActieLabel}" FontSize="Title" FontAttributes="Bold" />
+
+                <Label Text="Selecteer de datum van de wedstrijd" />
+                <DatePicker Date="{Binding SelectedWedstrijd.Datum}" Format="dd-MM-yyyy" />
+
+                <Label Text="Selecteer ploeg 1" />
+                <Picker ItemsSource="{Binding Ploegen}"
+                        ItemDisplayBinding="{Binding Naam}"
+                        SelectedItem="{Binding SelectedWedstrijd.Ploeg1}" />
+
+                <Label Text="Selecteer ploeg 2" />
+                <Picker ItemsSource="{Binding Ploegen}"
+                        ItemDisplayBinding="{Binding Naam}"
+                        SelectedItem="{Binding SelectedWedstrijd.Ploeg2}" />
+
+                <Label Text="Geef de uitslag van ploeg 1" />
+                <Entry Text="{Binding SelectedWedstrijd.UitslagPloeg1}" Keyboard="Numeric" />
+
+                <Label Text="Geef de uitslag van ploeg 2" />
+                <Entry Text="{Binding SelectedWedstrijd.UitslagPloeg2}" Keyboard="Numeric" />
+
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <Button Grid.Column="0" Text="Toevoegen" Command="{Binding ToevoegenCommand}" />
+                    <Button Grid.Column="1" Text="Wijzigen" Command="{Binding WijzigenCommand}" />
+                    <Button Grid.Column="2" Text="Verwijderen" Command="{Binding VerwijderenCommand}" />
+                    <Button Grid.Column="3" Text="Deselecteren" Command="{Binding DeselecterenCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+    </ScrollView>
 </ContentPage>

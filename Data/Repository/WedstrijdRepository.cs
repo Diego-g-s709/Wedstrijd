@@ -21,5 +21,59 @@ namespace ITC2Wedstrijd.Data
                 return wedstrijden;
             }
         }
+
+        public bool ToevoegenWedstrijd(Wedstrijd wedstrijd)
+        {
+            string sql = @"INSERT INTO Wedstrijd (datum, ploeg1id, ploeg2id, uitslagploeg1, uitslagploeg2)
+                           VALUES (@Datum, @PloegId1, @PloegId2, @UitslagPloeg1, @UitslagPloeg2)";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var affectedRows = db.Execute(sql, new
+                {
+                    Datum = wedstrijd.Datum,
+                    PloegId1 = wedstrijd.PloegId1,
+                    PloegId2 = wedstrijd.PloegId2,
+                    UitslagPloeg1 = wedstrijd.UitslagPloeg1,
+                    UitslagPloeg2 = wedstrijd.UitslagPloeg2
+                });
+
+                return affectedRows > 0;
+            }
+        }
+
+        public bool WijzigenWedstrijd(Wedstrijd wedstrijd)
+        {
+            string sql = @"UPDATE Wedstrijd
+                           SET datum = @Datum, ploeg1id = @PloegId1, ploeg2id = @PloegId2,
+                               uitslagploeg1 = @UitslagPloeg1, uitslagploeg2 = @UitslagPloeg2
+                           WHERE id = @Id";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var affectedRows = db.Execute(sql, new
+                {
+                    Id = wedstrijd.Id,
+                    Datum = wedstrijd.Datum,
+                    PloegId1 = wedstrijd.PloegId1,
+                    PloegId2 = wedstrijd.PloegId2,
+                    UitslagPloeg1 = wedstrijd.UitslagPloeg1,
+                    UitslagPloeg2 = wedstrijd.UitslagPloeg2
+                });
+
+                return affectedRows > 0;
+            }
+        }
+
+        public bool VerwijderenWedstrijd(int id)
+        {
+            string sql = @"DELETE FROM Wedstrijd WHERE id = @Id";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var affectedRows = db.Execute(sql, new { Id = id });
+                return affectedRows > 0;
+            }
+        }
     }
 }

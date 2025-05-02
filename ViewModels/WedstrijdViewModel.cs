@@ -5,18 +5,123 @@
         [ObservableProperty]
         public ObservableCollection<Wedstrijd> wedstrijd;
 
-        private readonly WedstrijdRepository _wedstrijdRepository;
+        [ObservableProperty]
+        public ObservableCollection<Ploeg> ploegen;
 
-        public WedstrijdViewModel(WedstrijdRepository wedstrijdRepository)
+        [ObservableProperty]
+        public Wedstrijd selectedWedstrijd;
+
+        [ObservableProperty]
+        public string actieLabel = "Nieuwe wedstrijd toevoegen";
+
+        private readonly WedstrijdRepository _wedstrijdRepository;
+        private readonly PloegRepository _ploegRepository;
+
+        public WedstrijdViewModel(WedstrijdRepository wedstrijdRepository, PloegRepository ploegRepository)
         {
             _wedstrijdRepository = wedstrijdRepository;
-            RefreshWedstrijd();
+            _ploegRepository = ploegRepository;
+            RefreshData();
+            SelectedWedstrijd = new Wedstrijd { Datum = DateTime.Today };
             Title = "Wedstrijden";
         }
 
-        private void RefreshWedstrijd()
+        private void RefreshData()
         {
-            Wedstrijd = new ObservableCollection<Wedstrijd>(_wedstrijdRepository.WedstrijdenOphalen());
+            Ploegen = new ObservableCollection<Ploeg>(_ploegRepository.PloegOphalen());
+            var wedstrijden = _wedstrijdRepository.WedstrijdenOphalen().ToList();
+            foreach (var wedstrijd in wedstrijden)
+            {
+                wedstrijd.Ploeg1 = Ploegen.FirstOrDefault(p => p.Id == wedstrijd.PloegId1);
+                wedstrijd.Ploeg2 = Ploegen.FirstOrDefault(p => p.Id == wedstrijd.PloegId2);
+            }
+            Wedstrijd = new ObservableCollection<Wedstrijd>(wedstrijden);
+        }
+
+        [RelayCommand]
+        public void Toevoegen()
+        {
+            if (SelectedWedstrijd.Ploeg1 == null || SelectedWedstrijd.Ploeg2 == null)
+            {
+                Shell.Current.DisplayAlert("Fout", "Selecteer beide ploegen", "OK");
+                return;
+            }
+
+            SelectedWedstrijd.PloegId1 = SelectedWedstrijd.Ploeg1.Id;
+            SelectedWedstrijd.PloegId2 = SelectedWedstrijd.Ploeg2.Id;
+
+            var result = _wedstrijdRepository.ToevoegenWedstrijd(SelectedWedstrijd);
+
+            if (result)
+            {
+                RefreshData();
+                SelectedWedstrijd = new Wedstrijd();
+            }
+            else
+            {
+                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de wedstrijd", "OK");
+            }
+        }
+
+        [RelayCommand]
+        public void Wijzigen()
+        {
+            if (SelectedWedstrijd.Ploeg1 == null || SelectedWedstrijd.Ploeg2 == null)
+            {
+                Shell.Current.DisplayAlert("Fout", "Selecteer beide ploegen", "OK");
+                return;
+            }
+
+            SelectedWedstrijd.PloegId1 = SelectedWedstrijd.Ploeg1.Id;
+            SelectedWedstrijd.PloegId2 = SelectedWedstrijd.Ploeg2.Id;
+
+            var result = _wedstrijdRepository.WijzigenWedstrijd(SelectedWedstrijd);
+
+            if (result)
+            {
+                RefreshData();
+                SelectedWedstrijd = new Wedstrijd();
+            }
+            else
+            {
+                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de wedstrijd", "OK");
+            }
+        }
+
+        [RelayCommand]
+        public void Verwijderen()
+        {
+            var result = _wedstrijdRepository.VerwijderenWedstrijd(SelectedWedstrijd.Id);
+
+            if (result)
+            {
+                RefreshData();
+                SelectedWedstrijd = new Wedstrijd();
+            }
+            else
+            {
+                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de wedstrijd", "OK");
+            }
+        }
+
+        [RelayCommand]
+        public void Deselecteren()
+        {
+            SelectedWedstrijd = new Wedstrijd { Datum = DateTime.Today };
+        }
+
+        partial void OnSelectedWedstrijdChanged(Wedstrijd value)
+        {
+            if (value == null) return;
+
+            if (value.Id == 0)
+            {
+                ActieLabel = "Nieuwe wedstrijd toevoegen";
+            }
+            else
+            {
+                ActieLabel = "Wedstrijd wijzigen";
+            }
         }
     }
 }
