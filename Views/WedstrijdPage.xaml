@@ -44,6 +44,8 @@
                 <Label Text="Geef de uitslag van ploeg 2" />
                 <Entry Text="{Binding SelectedWedstrijd.UitslagPloeg2}" Keyboard="Numeric" />
 
+                <Label Text="{Binding Foutmelding}" TextColor="Red" />
+
                 <Grid ColumnDefinitions="*,*,*,*">
                     <Button Grid.Column="0" Text="Toevoegen" Command="{Binding ToevoegenCommand}" />
                     <Button Grid.Column="1" Text="Wijzigen" Command="{Binding WijzigenCommand}" />
