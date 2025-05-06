@@ -6,7 +6,13 @@ using System.Threading.Tasks;
 
 namespace ITC2Wedstrijd.Models
 {
-    internal class ClubGroep
+    public class ClubGroep : ObservableCollection<Ploeg>
     {
+        public string ClubNaam { get; }
+
+        public ClubGroep(string clubNaam, IEnumerable<Ploeg> ploegen) : base(ploegen)
+        {
+            ClubNaam = clubNaam;
+        }
     }
 }
