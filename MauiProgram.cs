@@ -20,10 +20,10 @@ namespace ITC2Wedstrijd
 #endif
 
             builder.Services.AddSingleton<CategorieRepository>();
-            builder.Services.AddSingleton<ClubRepository>();
+            builder.Services.AddSingleton<IClubRepository, ClubRepository>();
             builder.Services.AddSingleton<SportRepository>();
             builder.Services.AddSingleton<SpelerRepository>();
-            builder.Services.AddSingleton<PloegRepository>();
+            builder.Services.AddSingleton<IPloegRepository, PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
             builder.Services.AddSingleton<WedstrijdRepository>();
 
@@ -35,6 +35,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<WedstrijdPage>();
+            builder.Services.AddTransient<PloegPerClubPage>();
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -44,6 +45,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
             builder.Services.AddTransient<WedstrijdViewModel>();
+            builder.Services.AddTransient<PloegPerClubViewModel>();
 
             return builder.Build();
         }

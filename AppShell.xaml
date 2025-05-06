@@ -28,4 +28,7 @@
 
     <ShellContent Title="Wedstrijd"
                   ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+
+    <ShellContent Title="Overzicht ploegen per club"
+                  ContentTemplate="{DataTemplate views:PloegPerClubPage}" />
 </Shell>
