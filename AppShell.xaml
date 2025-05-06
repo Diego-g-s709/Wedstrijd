@@ -8,9 +8,36 @@
     FlyoutWidth="200"
     Title="ITC2Wedstrijd">
 
-    <ShellContent Title="Home"
-                  ContentTemplate="{DataTemplate views:MainPage}" />
+    <TabBar>
+        <Tab Title="Beheer">
+            <ShellContent Title="Home"
+                    Route="home"
+                    ContentTemplate="{DataTemplate views:MainPage}" />
+            <ShellContent Title="Categorie"
+                    Route="categorie"
+                    ContentTemplate="{DataTemplate views:CategoriePage}" />
+            <ShellContent Title="Club"
+                    Route="club"
+                    ContentTemplate="{DataTemplate views:ClubPage}" />
+            <ShellContent Title="Sport"
+        Route="sport"
+        ContentTemplate="{DataTemplate views:SportPage}" />
+            <ShellContent Title="Speler"
+        Route="speler"
+        ContentTemplate="{DataTemplate views:SpelerPage}" />
+            <ShellContent Title="Ploeg"
+        Route="ploeg"
+        ContentTemplate="{DataTemplate views:PloegPage}" />
+            <ShellContent Title="Wedstrijd"
+        Route="wedstrijden"
+        ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+            <ShellContent Title="TeamApi"
+        Route="teamapi"
+        ContentTemplate="{DataTemplate views:TeamsApiPage}" />
+            <!-- Other pages... -->
+        </Tab>
 
+<<<<<<< HEAD
     <ShellContent Title="Categorie"
                   ContentTemplate="{DataTemplate views:CategoriePage}" />
 
@@ -31,4 +58,9 @@
 
     <ShellContent Title="Teams API"
                   ContentTemplate="{DataTemplate views:TeamsApiPage}" />
+=======
+        <Tab Title="Overzichten">
+        </Tab>
+    </TabBar>
+>>>>>>> cea757f4a6692d39250fda2030ba6cea81c08408
 </Shell>

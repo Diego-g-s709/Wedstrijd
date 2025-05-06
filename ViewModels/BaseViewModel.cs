@@ -20,43 +20,37 @@
         [RelayCommand]
         public static async Task GoToClubAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(2);
+            await Shell.Current.GoToAsync("//club");
         }
 
         [RelayCommand]
         public static async Task GoToCategorieAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(1);
+            await Shell.Current.GoToAsync("//categorie");
         }
 
         [RelayCommand]
         public static async Task GoToSportAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(3);
+            await Shell.Current.GoToAsync("//sport");
         }
 
         [RelayCommand]
         public static async Task GoToSpelerAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(4);
+            await Shell.Current.GoToAsync("//speler");
         }
 
         [RelayCommand]
         public static async Task GoToPloegAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(5);
+            await Shell.Current.GoToAsync("//ploeg");
         }
 
         [RelayCommand]
         public static async Task GoToWedstrijdAsync()
         {
-            await Task.CompletedTask; // Placeholder for any async work
-            Shell.Current.CurrentItem = Shell.Current.Items.ElementAt(6);
+            await Shell.Current.GoToAsync("//wedstrijden");
         }
     }
 }
