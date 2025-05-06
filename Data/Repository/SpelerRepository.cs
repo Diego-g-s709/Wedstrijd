@@ -1,5 +1,4 @@
-﻿
-namespace ITC2Wedstrijd.Data
+﻿namespace ITC2Wedstrijd.Data
 {
     public class SpelerRepository : BaseRepository, ISpelerRepository
     {
@@ -16,37 +15,37 @@ namespace ITC2Wedstrijd.Data
 
         public bool ToevoegenSpeler(Speler speler)
         {
-                string sql = @"INSERT INTO Speler (voornaam, naam, straat, huisnummer, gemeente, postcode, land, geboortedatum, geslacht)
+            string sql = @"INSERT INTO Speler (voornaam, naam, straat, huisnummer, gemeente, postcode, land, geboortedatum, geslacht)
                       VALUES (@voornaam, @naam, @straat, @huisnummer, @gemeente, @postcode, @land, @geboortedatum, @geslacht)";
 
-                var parameters = new
-                {
-                    voornaam = speler.Voornaam,
-                    naam = speler.Naam,
-                    straat = speler.Straat,
-                    huisnummer = speler.Huisnummer,
-                    gemeente = speler.Gemeente,
-                    postcode = speler.Postcode,
-                    land = speler.Land,
-                    geboortedatum = speler.Geboortedatum,
-                    geslacht = speler.Geslacht
-                };
+            var parameters = new
+            {
+                voornaam = speler.Voornaam,
+                naam = speler.Naam,
+                straat = speler.Straat,
+                huisnummer = speler.Huisnummer,
+                gemeente = speler.Gemeente,
+                postcode = speler.Postcode,
+                land = speler.Land,
+                geboortedatum = speler.Geboortedatum,
+                geslacht = speler.Geslacht
+            };
 
-                using IDbConnection db = new SqlConnection(ConnectionString);
-                var affectedRows = db.Execute(sql, parameters);
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var affectedRows = db.Execute(sql, parameters);
 
-               return affectedRows == 1;
-            }
+            return affectedRows == 1;
+        }
 
         public bool VerwijderenSpeler(int id)
         {
-                string sql = @"DELETE FROM SpelerPloeg WHERE spelerid = @id;
+            string sql = @"DELETE FROM SpelerPloeg WHERE spelerid = @id;
                                 DELETE FROM Speler WHERE id = @id";
 
-                 using IDbConnection db = new SqlConnection(ConnectionString);
-                 var affectedRows = db.Execute(sql, new { id });
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var affectedRows = db.Execute(sql, new { id });
 
-                 return affectedRows >= 1;
+            return affectedRows >= 1;
         }
 
         public bool WijzigenSpeler(Speler speler)
@@ -81,7 +80,20 @@ namespace ITC2Wedstrijd.Data
             var affectedRows = db.Execute(sql, parameters);
 
             return affectedRows == 1;
+        }
 
+        public IEnumerable<Speler> SpelersOphalenPerPloeg(int ploegId)
+        {
+            string sql = @"SELECT S.*
+                   FROM Speler S
+                   INNER JOIN SpelerPloeg SP ON S.id = SP.spelerid
+                   WHERE SP.ploegid = @ploegId
+                   ORDER BY S.naam, S.voornaam";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                return db.Query<Speler>(sql, new { ploegId }).ToList();
+            }
         }
     }
 }

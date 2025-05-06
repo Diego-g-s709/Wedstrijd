@@ -41,6 +41,9 @@
             <ShellContent Title="Ploegen per club"
 Route="ploegperclub"
 ContentTemplate="{DataTemplate views:PloegPerClubPage}" />
+            <ShellContent Title="Spelers per ploeg"
+Route="spelersperploeg"
+ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
         </Tab>
     </TabBar>
 </Shell>

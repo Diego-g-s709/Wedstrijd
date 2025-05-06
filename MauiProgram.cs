@@ -37,6 +37,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<WedstrijdPage>();
             builder.Services.AddTransient<TeamsApiPage>();
             builder.Services.AddTransient<PloegPerClubPage>();
+            builder.Services.AddTransient<SpelersPerPloegPage>();
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -48,6 +49,8 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<WedstrijdViewModel>();
             builder.Services.AddTransient<TeamsApiViewModel>();
             builder.Services.AddTransient<PloegPerClubViewModel>();
+            builder.Services.AddTransient<SpelersPerPloegViewModel>();
+            builder.Services.AddTransient<PloegMetSpelerViewModel>();
 
             return builder.Build();
         }
