@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             x:Class="ITC2Wedstrijd.Views.TeamsApiPage"
+             x:DataType="viewmodels:TeamsApiViewModel"
+             Title="{Binding Title}">
+    <VerticalStackLayout>
+        <Button Text="Teams ophalen"
+                Command="{Binding FetchTeamsCommand}"
+                BackgroundColor="#5B2EFF"
+                TextColor="White"
+                Margin="10"
+                FontAttributes="Bold"
+                CornerRadius="10" />
+        <CollectionView ItemsSource="{Binding Teams}"
+                        Margin="10"
+                        ItemsLayout="VerticalGrid, 4"
+                        EmptyView="Geen teams gevonden">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ApiTeam">
+                    <VerticalStackLayout Padding="10" Spacing="5" HorizontalOptions="Center" WidthRequest="120">
+                        <Frame HasShadow="True" CornerRadius="15" Padding="10" BackgroundColor="White">
+                            <Image Source="{Binding strBadge}" HeightRequest="70" WidthRequest="70" Aspect="AspectFit" />
+                        </Frame>
+                        <Label Text="{Binding strTeam}" FontAttributes="Bold" FontSize="14" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        <Label Text="{Binding strCountry}" FontSize="12" HorizontalTextAlignment="Center" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#5B2EFF" />
+    </VerticalStackLayout>
+</ContentPage>

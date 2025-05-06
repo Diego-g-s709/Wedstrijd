@@ -28,4 +28,7 @@
 
     <ShellContent Title="Wedstrijd"
                   ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+
+    <ShellContent Title="Teams API"
+              ContentTemplate="{DataTemplate views:TeamsApiPage}" />
 </Shell>
