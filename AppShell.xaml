@@ -38,6 +38,9 @@
         </Tab>
 
         <Tab Title="Overzichten">
+            <ShellContent Title="Ploegen per club"
+Route="ploegperclub"
+ContentTemplate="{DataTemplate views:PloegPerClubPage}" />
         </Tab>
     </TabBar>
 </Shell>
