@@ -11,7 +11,7 @@ namespace ITC2Wedstrijd.ViewModels
         private readonly IPloegRepository _ploegRepository;
 
         [ObservableProperty]
-        private ObservableCollection<ClubGroep> clubGroepen;
+        private ObservableCollection<ClubGroep> _clubGroepen;
 
         public PloegPerClubViewModel(IPloegRepository ploegRepository)
         {

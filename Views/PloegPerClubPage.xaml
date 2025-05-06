@@ -8,28 +8,41 @@
              Title="Overzicht Ploegen per club">
 
     <ContentPage.Content>
-        <CollectionView ItemsSource="{Binding ClubGroepen}"
-                        IsGrouped="True">
-            <CollectionView.GroupHeaderTemplate>
-                <DataTemplate x:DataType="models:ClubGroep">
-                    <!-- Club header with gray background -->
-                    <Grid BackgroundColor="#E0E0E0">
-                        <Label Text="{Binding ClubNaam}"
-                               FontAttributes="Bold"
-                               Margin="10" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.GroupHeaderTemplate>
+        <Grid RowDefinitions="*,Auto">
+            <RefreshView Command="{Binding VernieuwenCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+                <CollectionView ItemsSource="{Binding ClubGroepen}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ClubGroep">
+                            <VerticalStackLayout>
+                                <!-- Club header with gray background -->
+                                <Grid BackgroundColor="#E0E0E0">
+                                    <Label Text="{Binding ClubNaam}"
+                                       FontAttributes="Bold"
+                                       Margin="10" />
+                                </Grid>
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Ploeg">
-                    <!-- Team item with white background -->
-                    <Grid BackgroundColor="White">
-                        <Label Text="{Binding Naam}"
-                               Margin="10" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                                <!-- Teams belonging to this club -->
+                                <CollectionView ItemsSource="{Binding .}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="models:Ploeg">
+                                            <Grid BackgroundColor="White">
+                                                <Label Text="{Binding Naam}"
+                                                   Margin="20,5,10,5" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+            <Button Grid.Row="1"
+                Text="Vernieuwen"
+                Command="{Binding VernieuwenCommand}"
+                Margin="10" />
+        </Grid>
     </ContentPage.Content>
 </ContentPage>

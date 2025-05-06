@@ -20,10 +20,10 @@ namespace ITC2Wedstrijd
 #endif
 
             builder.Services.AddSingleton<CategorieRepository>();
-            builder.Services.AddSingleton<ClubRepository>();
+            builder.Services.AddSingleton<IClubRepository, ClubRepository>();
             builder.Services.AddSingleton<SportRepository>();
             builder.Services.AddSingleton<SpelerRepository>();
-            builder.Services.AddSingleton<PloegRepository>();
+            builder.Services.AddSingleton<IPloegRepository, PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
 
             builder.Services.AddTransient<CategoriePage>();
