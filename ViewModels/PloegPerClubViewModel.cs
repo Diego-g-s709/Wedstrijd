@@ -8,12 +8,12 @@ namespace ITC2Wedstrijd.ViewModels
 {
     public partial class PloegPerClubViewModel : BaseViewModel
     {
-        private readonly IPloegRepository _ploegRepository;
+        private readonly PloegRepository _ploegRepository;
 
         [ObservableProperty]
         private ObservableCollection<ClubGroep> _clubGroepen;
 
-        public PloegPerClubViewModel(IPloegRepository ploegRepository)
+        public PloegPerClubViewModel(PloegRepository ploegRepository)
         {
             _ploegRepository = ploegRepository;
             Title = "Overzicht Ploegen per club";
