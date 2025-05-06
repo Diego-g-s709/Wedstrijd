@@ -37,30 +37,7 @@
             <!-- Other pages... -->
         </Tab>
 
-<<<<<<< HEAD
-    <ShellContent Title="Categorie"
-                  ContentTemplate="{DataTemplate views:CategoriePage}" />
-
-    <ShellContent Title="Club"
-                  ContentTemplate="{DataTemplate views:ClubPage}" />
-
-    <ShellContent Title="Sport"
-                  ContentTemplate="{DataTemplate views:SportPage}" />
-
-    <ShellContent Title="Speler"
-                  ContentTemplate="{DataTemplate views:SpelerPage}" />
-
-    <ShellContent Title="Ploeg"
-                  ContentTemplate="{DataTemplate views:PloegPage}" />
-
-    <ShellContent Title="Wedstrijd"
-                  ContentTemplate="{DataTemplate views:WedstrijdPage}" />
-
-    <ShellContent Title="Teams API"
-                  ContentTemplate="{DataTemplate views:TeamsApiPage}" />
-=======
         <Tab Title="Overzichten">
         </Tab>
     </TabBar>
->>>>>>> cea757f4a6692d39250fda2030ba6cea81c08408
 </Shell>
