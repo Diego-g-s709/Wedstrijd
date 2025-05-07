@@ -75,5 +75,35 @@ namespace ITC2Wedstrijd.Data
                 return affectedRows > 0;
             }
         }
+
+        public WedstrijdGegevens GetWedstrijdStatistieken(int ploegId)
+        {
+            string sql = @"SELECT id, datum, ploeg1id AS PloegId1, ploeg2id AS PloegId2, uitslagploeg1 AS UitslagPloeg1, uitslagploeg2 AS UitslagPloeg2
+                   FROM Wedstrijd
+                   WHERE ploeg1id = @PloegId OR ploeg2id = @PloegId
+                   ORDER BY datum DESC";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var wedstrijden = db.Query<Wedstrijd>(sql, new { PloegId = ploegId }).ToList();
+                var statistieken = new WedstrijdGegevens();
+
+                foreach (var wedstrijd in wedstrijden)
+                {
+                    bool isPloeg1 = wedstrijd.PloegId1 == ploegId;
+                    int scorePloeg = isPloeg1 ? wedstrijd.UitslagPloeg1 : wedstrijd.UitslagPloeg2;
+                    int scoreTegenstander = isPloeg1 ? wedstrijd.UitslagPloeg2 : wedstrijd.UitslagPloeg1;
+
+                    if (scorePloeg > scoreTegenstander)
+                        statistieken.Gewonnen++;
+                    else if (scorePloeg == scoreTegenstander)
+                        statistieken.Gelijk++;
+                    else
+                        statistieken.Verloren++;
+                }
+
+                return statistieken;
+            }
+        }
     }
 }
