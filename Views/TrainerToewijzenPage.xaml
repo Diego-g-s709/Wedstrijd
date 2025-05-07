@@ -1,0 +1,41 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITC2Wedstrijd.Views.TrainerToewijzenPage"
+             Title="Trainers toewijzen">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold" Margin="10,10,10,0" />
+            <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto">
+                <!-- Beschikbare trainers -->
+                <VerticalStackLayout Grid.Column="0" Margin="10">
+                    <Label Text="Beschikbare trainers" FontSize="22" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding BeschikbareTrainers}" SelectionMode="Single" x:Name="BeschikbareTrainersView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <StackLayout Orientation="Horizontal" Padding="5">
+                                    <Label Text="{Binding VolledigeNaam}" VerticalOptions="Center" />
+                                    <Button Text=">" Command="{Binding BindingContext.TrainerInPloegPlaatsenCommand, Source={x:Reference Name=BeschikbareTrainersView}}" CommandParameter="{Binding .}" Margin="10,0,0,0" />
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Trainers in de ploeg -->
+                <VerticalStackLayout Grid.Column="2" Margin="10">
+                    <Label Text="Trainers in de ploeg" FontSize="22" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding TrainersInPloeg}" SelectionMode="Single" x:Name="TrainersInPloegView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <StackLayout Orientation="Horizontal" Padding="5">
+                                    <Label Text="{Binding VolledigeNaam}" VerticalOptions="Center" />
+                                    <Button Text="X" Command="{Binding BindingContext.TrainerUitPloegHalenCommand, Source={x:Reference Name=TrainersInPloegView}}" CommandParameter="{Binding .}" Margin="10,0,0,0" />
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage> 

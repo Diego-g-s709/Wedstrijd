@@ -12,7 +12,7 @@
         [ObservableProperty]
         public ObservableCollection<Speler> spelerInPloeg;
 
-        private SpelerPloegRepository _spelerPloegRepository;
+        private ISpelerPloegRepository _spelerPloegRepository;
 
         public Speler ItemBeingDragged;
 

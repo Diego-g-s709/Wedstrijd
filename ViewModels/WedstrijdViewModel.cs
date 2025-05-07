@@ -17,8 +17,8 @@
         [ObservableProperty]
         private string foutmelding;
 
-        private readonly WedstrijdRepository _wedstrijdRepository;
-        private readonly PloegRepository _ploegRepository;
+        private WedstrijdRepository _wedstrijdRepository;
+        private PloegRepository _ploegRepository;
 
         public WedstrijdViewModel(WedstrijdRepository wedstrijdRepository, PloegRepository ploegRepository)
         {

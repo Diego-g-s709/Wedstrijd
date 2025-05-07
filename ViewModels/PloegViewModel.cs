@@ -20,10 +20,10 @@
         [ObservableProperty]
         public string actieLabel = "Nieuwe ploeg toevoegen";
 
-        private PloegRepository _ploegRepository;
-        private ClubRepository _clubRepository;
-        private SportRepository _sportRepository;
-        private CategorieRepository _categorieRepository;
+        private IPloegRepository _ploegRepository;
+        private IClubRepository _clubRepository;
+        private ISportRepository _sportRepository;
+        private ICategorieRepository _categorieRepository;
 
         public PloegViewModel(PloegRepository ploegRepository, ClubRepository clubRepository, SportRepository sportRepository, CategorieRepository categorieRepository)
         {

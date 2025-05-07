@@ -5,7 +5,7 @@
         [ObservableProperty]
         public ObservableCollection<Speler> speler;
 
-        private SpelerRepository _spelerRepository;
+        private ISpelerRepository _spelerRepository;
 
         [ObservableProperty]
         private Array geslacht;
