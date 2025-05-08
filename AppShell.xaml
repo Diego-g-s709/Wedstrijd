@@ -39,14 +39,17 @@
 
         <Tab Title="Overzichten">
             <ShellContent Title="Ploegen per club"
-Route="ploegperclub"
-ContentTemplate="{DataTemplate views:PloegPerClubPage}" />
+                Route="ploegperclub"
+                ContentTemplate="{DataTemplate views:PloegPerClubPage}" />
+            <ShellContent Title="Trainer toewijzen"
+                Route="trainertoewijzen"
+                ContentTemplate="{DataTemplate views:TrainerToewijzenPage}" />
             <ShellContent Title="Spelers per ploeg"
-Route="spelersperploeg"
-ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
+                Route="spelersperploeg"
+                ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
             <ShellContent Title="Overzicht wedstrijden"
-Route="overzichtwedstrijden"
-ContentTemplate="{DataTemplate views:WedstrijdOverzichtPage}" />
+                Route="overzichtwedstrijden"
+                ContentTemplate="{DataTemplate views:WedstrijdOverzichtPage}" />
         </Tab>
     </TabBar>
 </Shell>

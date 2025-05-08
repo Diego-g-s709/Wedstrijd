@@ -1,4 +1,5 @@
-﻿
+﻿using System.Collections.Generic;
+
 namespace ITC2Wedstrijd.Models
 {
     public class Ploeg
@@ -12,6 +13,6 @@ namespace ITC2Wedstrijd.Models
         public int SportId {  get; set; }
         public Sport Sport { get; set; }
 
-
+        public ICollection<TeamTrainer> TeamTrainers { get; set; } = new List<TeamTrainer>();
     }
 }

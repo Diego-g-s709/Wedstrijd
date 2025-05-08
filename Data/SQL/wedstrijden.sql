@@ -10,6 +10,8 @@ GO
 SET NOCOUNT ON;
 GO
 
+drop table if exists TeamTrainer;
+drop table if exists Trainer;
 drop table if exists SpelerPloeg;
 drop table if exists Wedstrijd;
 drop table if exists Ploeg;
@@ -557,3 +559,190 @@ insert into Wedstrijd (id, datum, ploeg1id, ploeg2id, uitslagploeg1, uitslagploe
 
 SET IDENTITY_INSERT Wedstrijd OFF;
 GO
+
+CREATE TABLE Trainer (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    voornaam VARCHAR(50),
+    naam VARCHAR(50),
+    straat VARCHAR(50),
+    huisnummer VARCHAR(50),
+    gemeente VARCHAR(50),
+    postcode VARCHAR(50),
+    land VARCHAR(50),
+    geboortedatum DATE,
+    geslacht VARCHAR(50)
+);
+SET IDENTITY_INSERT Trainer ON;
+GO
+
+INSERT INTO Trainer (id, voornaam, naam, straat, huisnummer, gemeente, postcode, land, geboortedatum, geslacht) VALUES
+(1, 'Marc', 'De Vries', 'Kerkstraat', '10', 'Antwerpen', '2000', 'België', '1975-03-12', 'Man'),
+(2, 'Els', 'Vandenbroeck', 'Dorpsweg', '15', 'Brussel', '1000', 'België', '1968-07-19', 'Vrouw'),
+(3, 'Pieter', 'Janssens', 'Stationsstraat', '20', 'Gent', '9000', 'België', '1970-11-25', 'Man'),
+(4, 'An', 'Peeters', 'Schoolstraat', '25', 'Leuven', '3000', 'België', '1972-04-03', 'Vrouw'),
+(5, 'Koen', 'Maes', 'Parklaan', '30', 'Mechelen', '2800', 'België', '1965-09-17', 'Man'),
+(6, 'Lies', 'Willems', 'Bosstraat', '35', 'Brugge', '8000', 'België', '1978-02-28', 'Vrouw'),
+(7, 'Tom', 'Claes', 'Kerkplein', '40', 'Aalst', '9300', 'België', '1969-06-14', 'Man'),
+(8, 'Inge', 'Martens', 'Marktstraat', '45', 'Hasselt', '3500', 'België', '1974-12-09', 'Vrouw'),
+(9, 'Jeroen', 'Verheyen', 'Grote Steenweg', '50', 'Kortrijk', '8500', 'België', '1971-08-22', 'Man'),
+(10, 'Sofie', 'De Smet', 'Kanaalstraat', '55', 'Genk', '3600', 'België', '1976-05-30', 'Vrouw'),
+(11, 'Bart', 'Vermeulen', 'Havenlaan', '60', 'Sint-Niklaas', '9100', 'België', '1967-10-11', 'Man'),
+(12, 'Nele', 'Jacobs', 'Kasteelstraat', '65', 'Oostende', '8400', 'België', '1973-03-05', 'Vrouw'),
+(13, 'Wim', 'Desmet', 'Zuidstraat', '70', 'Roeselare', '8800', 'België', '1970-01-27', 'Man'),
+(14, 'Katrien', 'Vandenberghe', 'Steenweg', '75', 'Charleroi', '6000', 'België', '1975-07-14', 'Vrouw'),
+(15, 'Luc', 'Wouters', 'Ooststraat', '80', 'Luik', '4000', 'België', '1968-09-08', 'Man'),
+(16, 'Hilde', 'Cools', 'Noordlaan', '85', 'Namen', '5000', 'België', '1972-11-23', 'Vrouw'),
+(17, 'Dirk', 'Vandamme', 'Weststraat', '90', 'Antwerpen', '2000', 'België', '1969-04-16', 'Man'),
+(18, 'Mieke', 'Lambrechts', 'Oostendestraat', '95', 'Brussel', '1000', 'België', '1977-06-29', 'Vrouw'),
+(19, 'Steven', 'Maertens', 'Zuidlaan', '100', 'Gent', '9000', 'België', '1971-02-12', 'Man'),
+(20, 'Ellen', 'Verschueren', 'Noordstraat', '105', 'Leuven', '3000', 'België', '1974-08-07', 'Vrouw'),
+(21, 'Filip', 'Dewitte', 'Zuidlaan', '110', 'Mechelen', '2800', 'België', '1966-12-19', 'Man'),
+(22, 'Laura', 'Van Dyck', 'Dorpsstraat', '115', 'Brugge', '8000', 'België', '1978-03-31', 'Vrouw'),
+(23, 'Geert', 'Vanhove', 'Kerkweg', '120', 'Aalst', '9300', 'België', '1970-05-26', 'Man'),
+(24, 'Marleen', 'Janssen', 'Noordlaan', '125', 'Hasselt', '3500', 'België', '1973-10-02', 'Vrouw'),
+(25, 'Kris', 'Verstraeten', 'Kerkstraat', '130', 'Kortrijk', '8500', 'België', '1968-01-15', 'Man'),
+(26, 'Annelies', 'Devos', 'Stationsplein', '135', 'Genk', '3600', 'België', '1976-04-21', 'Vrouw'),
+(27, 'Patrick', 'Vermeersch', 'Dorpsstraat', '140', 'Sint-Niklaas', '9100', 'België', '1971-07-08', 'Man'),
+(28, 'Caroline', 'De Bruyne', 'Marktplein', '145', 'Oostende', '8400', 'België', '1974-09-13', 'Vrouw'),
+(29, 'Johan', 'Vanderheyden', 'Kerkplein', '150', 'Roeselare', '8800', 'België', '1969-11-28', 'Man'),
+(30, 'Veerle', 'Peeters', 'Stationsstraat', '155', 'Charleroi', '6000', 'België', '1977-02-04', 'Vrouw'),
+(31, 'Erik', 'Claes', 'Marktstraat', '160', 'Luik', '4000', 'België', '1970-06-17', 'Man'),
+(32, 'Tine', 'Willems', 'Dorpsplein', '165', 'Namen', '5000', 'België', '1975-08-23', 'Vrouw'),
+(33, 'Frank', 'Maes', 'Rue de la Gare', '170', 'Antwerpen', '2000', 'België', '1968-12-09', 'Man'),
+(34, 'Nathalie', 'Jacobs', 'Avenue des Roses', '175', 'Brussel', '1000', 'België', '1973-04-14', 'Vrouw'),
+(35, 'Guy', 'Desmet', 'Rue de la Paix', '180', 'Gent', '9000', 'België', '1971-09-30', 'Man'),
+(36, 'Sabine', 'Martens', 'Avenue Louise', '185', 'Leuven', '3000', 'België', '1976-11-05', 'Vrouw'),
+(37, 'Rik', 'Verheyen', 'Rue de la Liberté', '190', 'Mechelen', '2800', 'België', '1969-03-22', 'Man'),
+(38, 'Lieve', 'Vandenberghe', 'Rue du Commerce', '195', 'Brugge', '8000', 'België', '1974-07-18', 'Vrouw'),
+(39, 'Wouter', 'De Smet', 'Rue Royale', '200', 'Aalst', '9300', 'België', '1970-02-13', 'Man'),
+(40, 'Karen', 'Cools', 'Calle de la Playa', '205', 'Hasselt', '3500', 'België', '1977-05-27', 'Vrouw'),
+(41, 'Davy', 'Wouters', 'Kerkstraat', '210', 'Kortrijk', '8500', 'België', '1968-08-04', 'Man'),
+(42, 'Saskia', 'Lambrechts', 'Dorpsweg', '215', 'Genk', '3600', 'België', '1973-10-29', 'Vrouw'),
+(43, 'Ben', 'Vermeulen', 'Stationsstraat', '220', 'Sint-Niklaas', '9100', 'België', '1971-01-16', 'Man'),
+(44, 'Hanne', 'Verschueren', 'Schoolstraat', '225', 'Oostende', '8400', 'België', '1976-03-23', 'Vrouw'),
+(45, 'Kurt', 'Maertens', 'Parklaan', '230', 'Roeselare', '8800', 'België', '1969-06-09', 'Man'),
+(46, 'Lien', 'Devos', 'Bosstraat', '235', 'Charleroi', '6000', 'België', '1974-08-15', 'Vrouw'),
+(47, 'Jelle', 'Janssen', 'Kerkplein', '240', 'Luik', '4000', 'België', '1970-11-21', 'Man'),
+(48, 'Marianne', 'Peeters', 'Marktstraat', '245', 'Namen', '5000', 'België', '1977-02-06', 'Vrouw'),
+(49, 'Stijn', 'Claes', 'Grote Steenweg', '250', 'Antwerpen', '2000', 'België', '1971-04-12', 'Man'),
+(50, 'Eline', 'Willems', 'Kanaalstraat', '255', 'Brussel', '1000', 'België', '1975-06-28', 'Vrouw'),
+(51, 'Bart', 'Jacobs', 'Havenlaan', '260', 'Gent', '9000', 'België', '1968-09-14', 'Man'),
+(52, 'Tanja', 'Martens', 'Kasteelstraat', '265', 'Leuven', '3000', 'België', '1973-11-30', 'Vrouw'),
+(53, 'Rob', 'Verheyen', 'Zuidstraat', '270', 'Mechelen', '2800', 'België', '1970-03-07', 'Man'),
+(54, 'Ilse', 'Vandenberghe', 'Steenweg', '275', 'Brugge', '8000', 'België', '1976-05-13', 'Vrouw'),
+(55, 'Nick', 'De Smet', 'Ooststraat', '280', 'Aalst', '9300', 'België', '1971-07-29', 'Man'),
+(56, 'Petra', 'Cools', 'Noordlaan', '285', 'Hasselt', '3500', 'België', '1974-10-04', 'Vrouw'),
+(57, 'Sam', 'Wouters', 'Weststraat', '290', 'Kortrijk', '8500', 'België', '1969-12-20', 'Man'),
+(58, 'Ann', 'Lambrechts', 'Oostendestraat', '295', 'Genk', '3600', 'België', '1977-03-06', 'Vrouw'),
+(59, 'Tim', 'Vermeulen', 'Zuidlaan', '300', 'Sint-Niklaas', '9100', 'België', '1970-05-22', 'Man'),
+(60, 'Lotte', 'Verschueren', 'Noordstraat', '305', 'Oostende', '8400', 'België', '1975-07-28', 'Vrouw'),
+(61, 'Daan', 'Maertens', 'Zuidlaan', '310', 'Roeselare', '8800', 'België', '1971-10-03', 'Man'),
+(62, 'Elke', 'Devos', 'Dorpsstraat', '315', 'Charleroi', '6000', 'België', '1976-12-09', 'Vrouw'),
+(63, 'Jonas', 'Janssen', 'Kerkweg', '320', 'Luik', '4000', 'België', '1969-02-25', 'Man'),
+(64, 'Sanne', 'Peeters', 'Noordlaan', '325', 'Namen', '5000', 'België', '1974-04-30', 'Vrouw'),
+(65, 'Lukas', 'Claes', 'Kerkstraat', '330', 'Antwerpen', '2000', 'België', '1970-07-16', 'Man'),
+(66, 'Fien', 'Willems', 'Stationsplein', '335', 'Brussel', '1000', 'België', '1977-09-21', 'Vrouw'),
+(67, 'Arne', 'Jacobs', 'Dorpsstraat', '340', 'Gent', '9000', 'België', '1971-11-27', 'Man'),
+(68, 'Linde', 'Martens', 'Marktplein', '345', 'Leuven', '3000', 'België', '1975-02-02', 'Vrouw'),
+(69, 'Tibo', 'Verheyen', 'Kerkplein', '350', 'Mechelen', '2800', 'België', '1970-04-18', 'Man'),
+(70, 'Noor', 'Vandenberghe', 'Stationsstraat', '355', 'Brugge', '8000', 'België', '1976-06-24', 'Vrouw'),
+(71, 'Milan', 'De Smet', 'Marktstraat', '360', 'Aalst', '9300', 'België', '1971-09-09', 'Man'),
+(72, 'Lisa', 'Cools', 'Dorpsplein', '365', 'Hasselt', '3500', 'België', '1974-11-15', 'Vrouw'),
+(73, 'Siebe', 'Wouters', 'Rue de la Gare', '370', 'Kortrijk', '8500', 'België', '1970-01-31', 'Man'),
+(74, 'Emma', 'Lambrechts', 'Avenue des Roses', '375', 'Genk', '3600', 'België', '1977-04-06', 'Vrouw'),
+(75, 'Finn', 'Vermeulen', 'Rue de la Paix', '380', 'Sint-Niklaas', '9100', 'België', '1971-06-22', 'Man'),
+(76, 'Lore', 'Verschueren', 'Avenue Louise', '385', 'Oostende', '8400', 'België', '1975-08-28', 'Vrouw'),
+(77, 'Jasper', 'Maertens', 'Rue de la Liberté', '390', 'Roeselare', '8800', 'België', '1970-11-13', 'Man'),
+(78, 'Amelie', 'Devos', 'Rue du Commerce', '395', 'Charleroi', '6000', 'België', '1976-01-19', 'Vrouw'),
+(79, 'Lars', 'Janssen', 'Rue Royale', '400', 'Luik', '4000', 'België', '1971-03-26', 'Man'),
+(80, 'Fleur', 'Peeters', 'Calle de la Playa', '405', 'Namen', '5000', 'België', '1974-06-01', 'Vrouw'),
+(81, 'Wout', 'Claes', 'Kerkstraat', '410', 'Antwerpen', '2000', 'België', '1970-08-17', 'Man'),
+(82, 'Lotte', 'Willems', 'Dorpsweg', '415', 'Brussel', '1000', 'België', '1977-10-23', 'Vrouw'),
+(83, 'Sem', 'Jacobs', 'Stationsstraat', '420', 'Gent', '9000', 'België', '1971-12-29', 'Man'),
+(84, 'Elise', 'Martens', 'Schoolstraat', '425', 'Leuven', '3000', 'België', '1975-03-05', 'Vrouw'),
+(85, 'Ferre', 'Verheyen', 'Parklaan', '430', 'Mechelen', '2800', 'België', '1970-05-21', 'Man'),
+(86, 'Louise', 'Vandenberghe', 'Bosstraat', '435', 'Brugge', '8000', 'België', '1976-07-27', 'Vrouw'),
+(87, 'Jules', 'De Smet', 'Kerkplein', '440', 'Aalst', '9300', 'België', '1971-10-02', 'Man'),
+(88, 'Lara', 'Cools', 'Marktstraat', '445', 'Hasselt', '3500', 'België', '1974-12-08', 'Vrouw'),
+(89, 'Noah', 'Wouters', 'Grote Steenweg', '450', 'Kortrijk', '8500', 'België', '1970-02-24', 'Man'),
+(90, 'Luna', 'Lambrechts', 'Kanaalstraat', '455', 'Genk', '3600', 'België', '1977-04-29', 'Vrouw'),
+(91, 'Bram', 'Vermeulen', 'Havenlaan', '460', 'Sint-Niklaas', '9100', 'België', '1971-07-15', 'Man'),
+(92, 'Fien', 'Verschueren', 'Kasteelstraat', '465', 'Oostende', '8400', 'België', '1975-09-20', 'Vrouw'),
+(93, 'Tibo', 'Maertens', 'Zuidstraat', '470', 'Roeselare', '8800', 'België', '1970-12-06', 'Man'),
+(94, 'Lore', 'Devos', 'Steenweg', '475', 'Charleroi', '6000', 'België', '1976-02-11', 'Vrouw'),
+(95, 'Ruben', 'Janssen', 'Ooststraat', '480', 'Luik', '4000', 'België', '1971-04-28', 'Man'),
+(96, 'Nina', 'Peeters', 'Noordlaan', '485', 'Namen', '5000', 'België', '1974-07-04', 'Vrouw'),
+(97, 'Mathis', 'Claes', 'Weststraat', '490', 'Antwerpen', '2000', 'België', '1970-09-19', 'Man'),
+(98, 'Marie', 'Willems', 'Oostendestraat', '495', 'Brussel', '1000', 'België', '1977-11-25', 'Vrouw'),
+(99, 'Michiel', 'Jacobs', 'Zuidlaan', '500', 'Gent', '9000', 'België', '1971-02-09', 'Man'),
+(100, 'Lisa', 'Martens', 'Noordstraat', '505', 'Leuven', '3000', 'België', '1975-04-16', 'Vrouw');
+
+SET IDENTITY_INSERT Trainer OFF;
+GO
+
+CREATE TABLE TeamTrainer (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    trainerid INT,
+    ploegid INT,
+    CONSTRAINT FK_TeamTrainerTrainer FOREIGN KEY (trainerid) REFERENCES Trainer(id),
+    CONSTRAINT FK_TeamTrainerPloeg FOREIGN KEY (ploegid) REFERENCES Ploeg(id)
+);
+
+SET IDENTITY_INSERT TeamTrainer ON;
+GO
+
+INSERT INTO TeamTrainer (id, trainerid, ploegid) VALUES
+(1, 1, 1), (2, 2, 1), (3, 3, 1), -- Club Brugge U16 A
+(4, 4, 2), (5, 5, 2), -- Club Brugge U16 B
+(6, 6, 3), (7, 7, 3), (8, 8, 3), -- RSC Anderlecht U16 A
+(9, 9, 4), (10, 10, 4), -- RSC Anderlecht U16 B
+(11, 11, 5), (12, 12, 5), (13, 13, 5), -- Standard Luik U16 A
+(14, 14, 6), (15, 15, 6), -- Standard Luik U16 B
+(16, 16, 7), (17, 17, 7), (18, 18, 7), -- KRC Genk U16 A
+(19, 19, 8), (20, 20, 8), -- KRC Genk U16 B
+(21, 21, 9), (22, 22, 9), (23, 23, 9), -- Antwerp FC U8 A
+(24, 24, 10), (25, 25, 10), -- Antwerp FC U8 B
+(26, 26, 11), (27, 27, 11), (28, 28, 11), -- Royal Antwerp FC U18 A
+(29, 29, 12), (30, 30, 12), -- Royal Antwerp FC U18 B
+(31, 31, 13), (32, 32, 13), (33, 33, 13), -- Brussels Kangaroos U14 A
+(34, 34, 14), (35, 35, 14), -- Royal Racing Club de Bruxelles U16 A
+(36, 36, 15), (37, 37, 15), (38, 38, 15), -- Royal Leopold Club U12 A
+(39, 39, 16), (40, 40, 16), -- Royal Léopold Uccle FC U10 A
+(41, 41, 17), (42, 42, 17), (43, 43, 17), -- KAA Gent U12 A
+(44, 44, 18), (45, 45, 18), -- KAA Gent U12 B
+(46, 46, 19), (47, 47, 19), (48, 48, 19), -- Royal Excel Mouscron U14 A
+(49, 49, 20), (50, 50, 20), -- Royal Excel Mouscron U14 B
+(51, 51, 21), (52, 52, 21), (53, 53, 21), -- KV Oostende U16 A
+(54, 54, 22), (55, 55, 22), -- KV Oostende U16 B
+(56, 56, 23), (57, 57, 23), (58, 58, 23), -- KV Mechelen U8 A
+(59, 59, 24), (60, 60, 24), -- KV Mechelen U8 B
+(61, 61, 25), (62, 62, 25), (63, 63, 25), -- Cercle Brugge KSV U18 A
+(64, 64, 26), (65, 65, 26), -- Cercle Brugge KSV U18 B
+(66, 66, 27), (67, 67, 27), (68, 68, 27), -- Sporting Charleroi U14 A
+(69, 69, 28), (70, 70, 28), -- Sporting Charleroi U14 B
+(71, 71, 29), (72, 72, 29), (73, 73, 29), -- KV Kortrijk U16 A
+(74, 74, 30), (75, 75, 30), -- KV Kortrijk U16 B
+(76, 76, 31), (77, 77, 31), (78, 78, 31), -- Waasland-Beveren U10 A
+(79, 79, 32), (80, 80, 32), -- Waasland-Beveren U10 B
+(81, 81, 33), (82, 82, 33), (83, 83, 33), -- Union Saint-Gilloise U12 A
+(84, 84, 34), (85, 85, 34), -- Union Saint-Gilloise U12 B
+(86, 86, 35), (87, 87, 35), (88, 88, 35), -- KVC Westerlo U14 A
+(89, 89, 36), (90, 90, 36), -- KVC Westerlo U14 B
+(91, 91, 37), (92, 92, 37), (93, 93, 37), -- KFCO Beerschot Wilrijk U16 A
+(94, 94, 38), (95, 95, 38), -- KFCO Beerschot Wilrijk U16 B
+(96, 96, 39), (97, 97, 39), (98, 98, 39), -- KSV Roeselare U8 A
+(99, 99, 40), (100, 100, 40), -- KSV Roeselare U8 B
+(101, 1, 41), (102, 2, 41), (103, 3, 41), -- RFC Seraing U18 A
+(104, 4, 42), (105, 5, 42), -- RFC Seraing U18 B
+(106, 6, 43), (107, 7, 43), (108, 8, 43), -- OH Leuven U12 A
+(109, 9, 44), (110, 10, 44), -- OH Leuven U12 B
+(111, 11, 45), (112, 12, 45), (113, 13, 45), -- Lommel SK U10 A
+(114, 14, 46), (115, 15, 46), -- Lommel SK U10 B
+(116, 16, 47), (117, 17, 47), (118, 18, 47), -- KSK Beveren U14 A
+(119, 19, 48), (120, 20, 48), -- KSK Beveren U14 B
+(121, 21, 49), (122, 22, 49), (123, 23, 49), -- KVRS Waasland - SK Beveren U16 A
+(124, 24, 50), (125, 25, 50); -- KVRS Waasland - SK Beveren U16 B
+
+SET IDENTITY_INSERT TeamTrainer OFF;
+GO
+

@@ -4,7 +4,7 @@
     public partial class ToewijzenViewModel : BaseViewModel
     {
         [ObservableProperty]
-        Ploeg ploeg;
+        public Ploeg ploeg;
 
         [ObservableProperty]
         public ObservableCollection<Speler> beschikbareSpeler;
@@ -12,7 +12,7 @@
         [ObservableProperty]
         public ObservableCollection<Speler> spelerInPloeg;
 
-        private SpelerPloegRepository _spelerPloegRepository;
+        private ISpelerPloegRepository _spelerPloegRepository;
 
         public Speler ItemBeingDragged;
 
