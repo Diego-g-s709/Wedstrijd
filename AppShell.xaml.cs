@@ -15,6 +15,7 @@
             Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
             Routing.RegisterRoute(nameof(WedstrijdPage), typeof(WedstrijdPage));
             Routing.RegisterRoute(nameof(TrainerToewijzenPage), typeof(TrainerToewijzenPage));
+            Routing.RegisterRoute(nameof(SpelersPerPloegPage), typeof(SpelersPerPloegPage));
         }
     }
 }

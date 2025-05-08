@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             x:Class="ITC2Wedstrijd.Views.SpelersPerPloegPage"
+             x:DataType="viewmodels:SpelersPerPloegViewModel"
+             Title="Spelers Per Ploeg">
+
+    <!-- Use ScrollView to ensure the entire content can scroll -->
+    <ScrollView>
+        <VerticalStackLayout>
+            <CollectionView ItemsSource="{Binding PloegenMetSpelers}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:PloegMetSpelerViewModel">
+                        <Grid Padding="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Team Header -->
+                            <Frame Grid.Row="0"
+                                   BackgroundColor="#D3D3D3"
+                                   Padding="10"
+                                   Margin="0"
+                                   CornerRadius="0"
+                                   HasShadow="False">
+                                <Label Text="{Binding Ploeg.Naam}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                            </Frame>
+
+                            <!-- Players List (Disable scrolling to avoid conflict) -->
+                            <CollectionView Grid.Row="1"
+                                           ItemsSource="{Binding Spelers}"
+                                           SelectionMode="None"
+                                           IsEnabled="True"
+                                           VerticalScrollBarVisibility="Never">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Speler">
+                                        <Grid Padding="10, 5">
+                                            <Label Text="{Binding VolledigeNaam}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

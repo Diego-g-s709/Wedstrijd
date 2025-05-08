@@ -8,4 +8,4 @@ namespace ITC2Wedstrijd.Views
             BindingContext = vm;
         }
     }
-} 
+}
