@@ -4,11 +4,7 @@ namespace ITC2Wedstrijd.Data
     {
         public IEnumerable<Trainer> BeschikbareTrainerOphalen(Ploeg ploeg)
         {
-            string sql = @"SELECT *
-                    FROM Trainer
-                    WHERE id NOT IN (SELECT trainerid FROM TeamTrainer TT WHERE TT.ploegid = @ploegid)
-                    Order by naam, voornaam";
-
+            string sql = @"SELECT * FROM Trainer WHERE id NOT IN (SELECT trainerid FROM TeamTrainer WHERE ploegid = @ploegid)";
             var parameters = new { ploegid = ploeg.Id };
 
             using (IDbConnection db = new SqlConnection(ConnectionString))

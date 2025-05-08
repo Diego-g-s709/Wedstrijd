@@ -24,6 +24,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<SportRepository>();
             builder.Services.AddSingleton<SpelerRepository>();
             builder.Services.AddSingleton<PloegRepository>();
+            builder.Services.AddSingleton<IPloegRepository>(sp => sp.GetRequiredService<PloegRepository>());
             builder.Services.AddSingleton<SpelerPloegRepository>();
             builder.Services.AddSingleton<WedstrijdRepository>();
             builder.Services.AddSingleton<TeamTrainerRepository>();

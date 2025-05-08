@@ -9,6 +9,10 @@
                 <!-- Beschikbare trainers -->
                 <VerticalStackLayout Grid.Column="0" Margin="10">
                     <Label Text="Beschikbare trainers" FontSize="22" FontAttributes="Bold" />
+                    <Picker Title="Kies een ploeg"
+                            ItemsSource="{Binding Ploegen}"
+                            ItemDisplayBinding="{Binding Naam}"
+                            SelectedItem="{Binding GeselecteerdePloeg, Mode=TwoWay}" />
                     <CollectionView ItemsSource="{Binding BeschikbareTrainers}" SelectionMode="Single" x:Name="BeschikbareTrainersView">
                         <CollectionView.ItemTemplate>
                             <DataTemplate>

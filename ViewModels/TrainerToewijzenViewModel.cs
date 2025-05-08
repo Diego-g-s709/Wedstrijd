@@ -1,10 +1,15 @@
 namespace ITC2Wedstrijd.ViewModels
 {
+    [QueryProperty(nameof(Ploeg), "Ploeg")]
     public partial class TrainerToewijzenViewModel : BaseViewModel
     {
         [ObservableProperty]
-        Ploeg ploeg;
+        public ObservableCollection<Ploeg> ploegen;
+        [ObservableProperty]
+        public Ploeg ploeg;
 
+        [ObservableProperty]
+        public Ploeg geselecteerdePloeg;
         [ObservableProperty]
         public ObservableCollection<Trainer> beschikbareTrainers;
 
@@ -12,12 +17,16 @@ namespace ITC2Wedstrijd.ViewModels
         public ObservableCollection<Trainer> trainersInPloeg;
 
         private ITeamTrainerRepository _teamTrainerRepository;
+        private IPloegRepository _ploegRepository;
 
         public Trainer ItemBeingDragged;
 
-        public TrainerToewijzenViewModel(ITeamTrainerRepository teamTrainerRepository)
+        public TrainerToewijzenViewModel(ITeamTrainerRepository teamTrainerRepository, IPloegRepository ploegRepository)
         {
             _teamTrainerRepository = teamTrainerRepository;
+            _ploegRepository = ploegRepository;
+            // Haal de lijst van ploegen op en vul de property 'ploegen'
+            Ploegen = new ObservableCollection<Ploeg>(_ploegRepository.PloegOphalen());
         }
 
         partial void OnPloegChanged(Ploeg value)
@@ -25,6 +34,16 @@ namespace ITC2Wedstrijd.ViewModels
             Title = "Trainers toewijzen aan " + value.Naam;
             BeschikbareTrainersOphalen();
             TrainersInPloegOphalen();
+        }
+
+        partial void OnGeselecteerdePloegChanged(Ploeg value)
+        {
+            if (value != null)
+            {
+                Ploeg = value;
+                BeschikbareTrainersOphalen();
+                TrainersInPloegOphalen();
+            }
         }
 
         public void BeschikbareTrainersOphalen()
@@ -38,9 +57,14 @@ namespace ITC2Wedstrijd.ViewModels
         }
 
         [RelayCommand]
-        public void TrainerInPloegPlaatsen()
+        public void TrainerInPloegPlaatsen(Trainer trainer)
         {
-            var result = _teamTrainerRepository.TrainerInPloegPlaatsen(ItemBeingDragged, Ploeg);
+            if (trainer == null)
+            {
+                Shell.Current.DisplayAlert("Fout", "Selecteer eerst een trainer!", "OK");
+                return;
+            }
+            var result = _teamTrainerRepository.TrainerInPloegPlaatsen(trainer, Ploeg);
 
             if (result)
             {
@@ -54,9 +78,14 @@ namespace ITC2Wedstrijd.ViewModels
         }
 
         [RelayCommand]
-        public void TrainerUitPloegHalen()
+        public void TrainerUitPloegHalen(Trainer trainer)
         {
-            var result = _teamTrainerRepository.TrainerUitPloegHalen(ItemBeingDragged, Ploeg);
+            if (trainer == null)
+            {
+                Shell.Current.DisplayAlert("Fout", "Selecteer eerst een trainer!", "OK");
+                return;
+            }
+            var result = _teamTrainerRepository.TrainerUitPloegHalen(trainer, Ploeg);
 
             if (result)
             {
@@ -69,4 +98,4 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
     }
-} 
+}

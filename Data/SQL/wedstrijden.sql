@@ -746,6 +746,3 @@ INSERT INTO TeamTrainer (id, trainerid, ploegid) VALUES
 SET IDENTITY_INSERT TeamTrainer OFF;
 GO
 
-SELECT * FROM Trainer;
-SELECT * FROM TeamTrainer WHERE ploegid = 1;
-

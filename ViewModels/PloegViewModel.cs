@@ -110,6 +110,20 @@
             }
         }
 
+        [RelayCommand]
+        public async Task GoToTrainerToewijzen()
+        {
+            if (SelectedPloeg == null || SelectedPloeg.Id == 0)
+            {
+                await Shell.Current.DisplayAlert("Fout", "Selecteer eerst een ploeg!", "OK");
+                return;
+            }
+            await Shell.Current.GoToAsync("trainertoewijzen", true, new Dictionary<string, object>
+            {
+                { "Ploeg", SelectedPloeg }
+            });
+        }
+
         partial void OnSelectedPloegChanged(Ploeg value)
         {
             if (value == null) return;
